@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<SplitPane dividerPositions="0.7" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.controller.DashboardController">
+  <items>
+      <VBox>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="Criterio de peso:" />
+                  <ComboBox fx:id="weightCriteriaCombo" prefWidth="120.0" />
+                  <Button fx:id="recalculateButton" mnemonicParsing="false" onAction="#handleRecalculate" text="Recalcular layout" />
+                  <Button fx:id="centerButton" mnemonicParsing="false" onAction="#handleCenter" text="Centrar en PKX" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </HBox>
+            <ScrollPane fx:id="graphScrollPane" fitToHeight="true" fitToWidth="true" VBox.vgrow="ALWAYS">
+               <content>
+                  <StackPane fx:id="graphContainer" />
+               </content>
+            </ScrollPane>
+         </children>
+      </VBox>
+      <VBox spacing="10.0">
+         <children>
+            <Label styleClass="section-title" text="Resumen del Sistema" />
+            <VBox fx:id="summaryBox" spacing="5.0" styleClass="info-box">
+               <children>
+                  <Label fx:id="airportCountLabel" text="Aeropuertos: 0" />
+                  <Label fx:id="flightCountLabel" text="Vuelos: 0" />
+               </children>
+            </VBox>
+            <Label styleClass="section-title" text="Controles" />
+            <VBox spacing="5.0">
+               <children>
+                  <Button fx:id="refreshButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRefresh" text="Actualizar vista" />
+                  <Button fx:id="clearHighlightButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleClearHighlight" text="Limpiar resaltado" />
+               </children>
+            </VBox>
+            <Separator />
+            <Label styleClass="section-title" text="Acciones rápidas" />
+            <VBox spacing="5.0">
+               <children>
+                  <Button fx:id="addAirportButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAddAirport" text="Añadir aeropuerto" />
+                  <Button fx:id="addFlightButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAddFlight" text="Añadir vuelo" />
+                  <Button fx:id="searchRouteButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSearchRoute" text="Buscar ruta" />
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </VBox>
+  </items>
+</SplitPane>

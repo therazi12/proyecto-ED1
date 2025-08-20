@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.controller.RouteSearchController">
+   <children>
+      <Label styleClass="page-title" text="Búsqueda de Rutas Óptimas" />
+      
+      <VBox spacing="10.0" styleClass="search-box">
+         <children>
+            <Label styleClass="section-title" text="Configuración de búsqueda" />
+            <GridPane hgap="10.0" vgap="10.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="100.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+                  <ColumnConstraints hgrow="NEVER" minWidth="100.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints vgrow="NEVER" />
+                <RowConstraints vgrow="NEVER" />
+              </rowConstraints>
+               <children>
+                  <Label text="Origen:" />
+                  <ComboBox fx:id="originCombo" maxWidth="1.7976931348623157E308" promptText="Seleccione aeropuerto origen" GridPane.columnIndex="1" />
+                  <Label text="Destino:" GridPane.columnIndex="2" />
+                  <ComboBox fx:id="destinationCombo" maxWidth="1.7976931348623157E308" promptText="Seleccione aeropuerto destino" GridPane.columnIndex="3" />
+                  <Label text="Criterio:" GridPane.rowIndex="1" />
+                  <ComboBox fx:id="criteriaCombo" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Button fx:id="searchButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSearch" styleClass="primary-button" text="Buscar ruta óptima (Dijkstra)" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+         </children>
+      </VBox>
+      
+      <VBox spacing="10.0" styleClass="results-box" VBox.vgrow="ALWAYS">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label styleClass="section-title" text="Resultados" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="highlightButton" disable="true" mnemonicParsing="false" onAction="#handleHighlight" text="Resaltar en grafo" />
+                  <Button fx:id="clearButton" mnemonicParsing="false" onAction="#handleClear" text="Limpiar" />
+               </children>
+            </HBox>
+            
+            <VBox fx:id="resultInfoBox" spacing="5.0" styleClass="info-box">
+               <children>
+                  <Label fx:id="routeStatusLabel" styleClass="status-label" text="Ingrese origen y destino para buscar una ruta" />
+                  <Label fx:id="routePathLabel" text="" />
+                  <Label fx:id="routeDistanceLabel" text="" />
+               </children>
+            </VBox>
+            
+            <TableView fx:id="routeTable" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="stepColumn" prefWidth="50.0" text="Paso" />
+                <TableColumn fx:id="airportCodeColumn" prefWidth="80.0" text="Código" />
+                  <TableColumn fx:id="airportNameColumn" prefWidth="250.0" text="Aeropuerto" />
+                  <TableColumn fx:id="cityCountryColumn" prefWidth="200.0" text="Ciudad, País" />
+              </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>

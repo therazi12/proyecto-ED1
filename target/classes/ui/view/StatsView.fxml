@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.controller.StatsController">
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Label styleClass="page-title" text="Estadísticas del Sistema" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#handleRefresh" text="Recalcular" />
+         </children>
+      </HBox>
+      
+      <GridPane hgap="15.0" vgap="15.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="ALWAYS" />
+          <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints vgrow="NEVER" />
+          <RowConstraints vgrow="NEVER" />
+        </rowConstraints>
+         <children>
+            <VBox spacing="5.0" styleClass="stats-card">
+               <children>
+                  <Label styleClass="card-title" text="Resumen General" />
+                  <Label fx:id="totalAirportsLabel" text="Aeropuertos: 0" />
+                  <Label fx:id="totalFlightsLabel" text="Vuelos: 0" />
+                  <Label fx:id="avgConnectionsLabel" text="Promedio conexiones: 0.0" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0" styleClass="stats-card" GridPane.columnIndex="1">
+               <children>
+                  <Label styleClass="card-title" text="Más Conectado" />
+                  <Label fx:id="mostConnectedCodeLabel" text="Código: -" />
+                  <Label fx:id="mostConnectedNameLabel" text="Nombre: -" />
+                  <Label fx:id="mostConnectedStatsLabel" text="Conexiones: 0" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0" styleClass="stats-card" GridPane.columnIndex="2">
+               <children>
+                  <Label styleClass="card-title" text="Menos Conectado" />
+                  <Label fx:id="leastConnectedCodeLabel" text="Código: -" />
+                  <Label fx:id="leastConnectedNameLabel" text="Nombre: -" />
+                  <Label fx:id="leastConnectedStatsLabel" text="Conexiones: 0" />
+               </children>
+            </VBox>
+            <VBox spacing="10.0" styleClass="stats-card" GridPane.columnSpan="3" GridPane.rowIndex="1">
+               <children>
+                  <Label styleClass="card-title" text="Top 5 Aeropuertos por Vuelos Salientes" />
+                  <TableView fx:id="topOutboundTable" prefHeight="150.0">
+                    <columns>
+                      <TableColumn fx:id="outRankColumn" prefWidth="50.0" text="Rank" />
+                      <TableColumn fx:id="outCodeColumn" prefWidth="80.0" text="Código" />
+                        <TableColumn fx:id="outNameColumn" prefWidth="200.0" text="Nombre" />
+                        <TableColumn fx:id="outCityColumn" prefWidth="120.0" text="Ciudad" />
+                        <TableColumn fx:id="outFlightsColumn" prefWidth="80.0" text="Vuelos" />
+                        <TableColumn fx:id="outTotalColumn" prefWidth="80.0" text="Total" />
+                    </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </GridPane>
+      
+      <VBox spacing="10.0" styleClass="stats-card" VBox.vgrow="ALWAYS">
+         <children>
+            <Label styleClass="card-title" text="Top 5 Aeropuertos por Vuelos Entrantes" />
+            <TableView fx:id="topInboundTable" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="inRankColumn" prefWidth="50.0" text="Rank" />
+                <TableColumn fx:id="inCodeColumn" prefWidth="80.0" text="Código" />
+                  <TableColumn fx:id="inNameColumn" prefWidth="200.0" text="Nombre" />
+                  <TableColumn fx:id="inCityColumn" prefWidth="120.0" text="Ciudad" />
+                  <TableColumn fx:id="inFlightsColumn" prefWidth="80.0" text="Vuelos" />
+                  <TableColumn fx:id="inTotalColumn" prefWidth="80.0" text="Total" />
+              </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>

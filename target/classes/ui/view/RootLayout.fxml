@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.controller.RootController">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="Archivo">
+            <items>
+              <MenuItem fx:id="loadMenuItem" mnemonicParsing="false" onAction="#handleLoad" text="Cargar..." />
+                <MenuItem fx:id="saveMenuItem" mnemonicParsing="false" onAction="#handleSave" text="Guardar..." />
+                <SeparatorMenuItem mnemonicParsing="false" />
+                <MenuItem fx:id="exitMenuItem" mnemonicParsing="false" onAction="#handleExit" text="Salir" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Ver">
+            <items>
+              <MenuItem fx:id="dashboardMenuItem" mnemonicParsing="false" onAction="#showDashboard" text="Dashboard" />
+                <MenuItem fx:id="airportsMenuItem" mnemonicParsing="false" onAction="#showAirports" text="Aeropuertos" />
+                <MenuItem fx:id="flightsMenuItem" mnemonicParsing="false" onAction="#showFlights" text="Vuelos" />
+                <MenuItem fx:id="routeSearchMenuItem" mnemonicParsing="false" onAction="#showRouteSearch" text="Búsqueda de rutas" />
+                <MenuItem fx:id="statsMenuItem" mnemonicParsing="false" onAction="#showStats" text="Estadísticas" />
+            </items>
+          </Menu>
+            <Menu mnemonicParsing="false" text="Ayuda">
+              <items>
+                <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" onAction="#showAbout" text="Acerca de" />
+              </items>
+            </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <StackPane fx:id="contentPane" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>
